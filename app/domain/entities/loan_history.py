@@ -24,4 +24,8 @@ class Book_Loan:
             return deadline <= self.returned_at
         return deadline  < datetime.now()
 
+    @property
+    def should_return_at(self):
+        return self.borrowed_at + timedelta(days=self.borrowed_for_n_nber_of_days)
+
     
