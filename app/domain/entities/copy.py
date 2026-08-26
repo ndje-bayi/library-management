@@ -1,10 +1,8 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Iterable
 
-from . import Borrower
-
-from . import Book_Loan
+from . import Borrower, Book_Loan
 
 @dataclass
 class Book_Copy:
@@ -12,7 +10,7 @@ class Book_Copy:
     qr_code : str
     book_id : str
     created_at : datetime
-    borrow_history : Iterable[Book_Loan] | None
+    borrow_history : Iterable[Book_Loan] = field(repr=False, compare=False)
 
     @property
     def is_borrowed(self)->bool:

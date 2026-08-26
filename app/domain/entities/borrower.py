@@ -1,10 +1,10 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from datetime import date
 
 from enum import Enum
 
-from typing import Iterable
+from typing import Iterable, Optional
 
 from . import Book_Loan, Book
 
@@ -15,11 +15,11 @@ class Membership(str, Enum):
 
 @dataclass
 class Borrower:
-    id : str
+    id : Optional[str]
     full_name : str
     birth_day : date
     profession : Membership
-    loan_history : Iterable[Book_Loan] | None
+    loan_history : Optional[Iterable[Book_Loan]] = field(default=None, repr=False, compare=False)
 
     @property
     def books_still_having(self)->tuple[Book]:

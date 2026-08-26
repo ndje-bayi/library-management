@@ -4,6 +4,8 @@ from typing import Any, Dict
 
 @dataclass
 class Simple_Base_Dataclass:
+
+    id : str
     
     def jsonify(self) -> Dict[str, Any]:
         return self.__dict__
@@ -18,3 +20,6 @@ class Simple_Base_Dataclass:
     @classmethod
     def from_json_string(cls, json_str: str):
         return cls.from_dict(json.loads(json_str))
+
+    def __hash__(self):
+        return hash(self.id)

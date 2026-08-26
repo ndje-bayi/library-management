@@ -1,13 +1,13 @@
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from . import Book_Copy, Borrower
+from . import Borrower
 from ..exceptions import Entity_Exception
 
 @dataclass
 class Book_Loan:
 
     id : str
-    copy : Book_Copy
+    book_copy_id : str
     borrowed_at : datetime
     returned_at : datetime | None
     borrowed_for_n_nber_of_days : int

@@ -1,14 +1,14 @@
-from dataclasses import dataclass
-from typing import Iterable
+from dataclasses import dataclass, field
+from typing import Iterable, Optional
 from . import Book
 
 @dataclass
 class Category:
-    id : str
-    name : str
-    parent : 'Category' | None
-    children : Iterable['Category'] | None
-    books : Iterable[Book] | None
+    id: Optional[str] = None
+    name: str
+    parent_id: str
+    children: Optional[Iterable['Category']] = field(default=None, repr=False, compare=False)
+    books: Optional[Iterable[Book]] = None
 
     @property
     def number_of_books(self)->int:
@@ -27,4 +27,12 @@ class Category:
         this = sum(book.number_of_copies_borrowed for book in self.books) if self.books is not None else 0
         sub_cat = sum(cat.number_of_copies_borrowed for cat in self.children) if self.children is not None else 0
         return this + sub_cat
-    
+
+    def add_child(self, child:'Category'):
+        if self.children is None:
+            self.children = [child]
+        self.children.append(child)
+
+    @property
+    def __hash__(self):
+        return hash(self.id)

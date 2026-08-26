@@ -1,19 +1,19 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
-from typing import Iterable
+from typing import Iterable, Optional
 
-from . import Book_Copy, Author, Category
+from . import Book_Copy, Author
 
 @dataclass
 class Book:
-    id : str
-    authors : Iterable[Author]
+    id : Optional[str] = None
+    authors : Iterable[Author] = field(repr=False, compare=False)
     title : str
     subtitle : str
     publisher : str
     published_year : int
-    category : Category
-    copies : Iterable[Book_Copy] | None
+    category_id : str
+    copies : Optional[Iterable[Book_Copy]] = field(default=None, repr=False, compare=False)
 
     @property
     def number_of_copies(self)->int:
