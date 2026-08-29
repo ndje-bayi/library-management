@@ -1,0 +1,109 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Library Management System">
+
+    <title>{% block title %}{% endblock %}| Library Management System By NBH-L</title>
+    <link rel="stylesheet" href="{{ url_for( 'static', filename='css/static.css') }}">
+
+    {% block styles %}{% endblock %}
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <a href="#"> 
+                    <img src="#" alt="Institution Logo">
+                    Library Management assistant
+                </a>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Books</a></li>
+                <li><a href="#">Members</a></li>
+                <li><a href="#">Borrowing</a></li>
+                <li><a href="#">Returns</a></li>
+                <li><a href="#">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    {% block content %}
+        <main class="home-page">
+            <section class="hero-section">
+                <div class="hero-content">
+                    <p class="eyebrow">Library Management Assistant</p>
+                    <h1>Keep your library organized, efficient, and easy to manage.</h1>
+                    <p>
+                        Track books, manage members, monitor borrowing activity, and oversee
+                        returns from a single, central dashboard built for modern library operations.
+                    </p>
+                    <div class="cta-group">
+                        <a href="#" class="btn btn-primary">Browse Books</a>
+                        <a href="#" class="btn btn-secondary">Manage Members</a>
+                    </div>
+                </div>
+
+                <div class="hero-panel">
+                    <div class="stat-card">
+                        <span class="stat-label">Books</span>
+                        <strong>2,450</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Active Members</span>
+                        <strong>860</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Borrowed Today</span>
+                        <strong>124</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="feature-grid">
+                <article class="feature-card">
+                    <h2>Books</h2>
+                    <p>Catalog your collection, update details, and keep reading resources accessible.</p>
+                    <a href="#">Open catalog</a>
+                </article>
+
+                <article class="feature-card">
+                    <h2>Members</h2>
+                    <p>Register users, manage access, and maintain a complete view of member activity.</p>
+                    <a href="#">View members</a>
+                </article>
+
+                <article class="feature-card">
+                    <h2>Borrowing &amp; Returns</h2>
+                    <p>Monitor loan records, due dates, and return status to streamline daily operations.</p>
+                    <a href="#">Manage loans</a>
+                </article>
+            </section>
+        </main>
+    {% endblock %}
+     
+
+
+    <script
+        src="{{ url_for(
+            'static',
+            filename='js/main.js'
+        ) }}"
+    ></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>
+```

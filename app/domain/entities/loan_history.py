@@ -1,7 +1,13 @@
+from __future__ import annotations
+from typing import TYPE_CHECKING
+
+
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from . import Borrower
 from ..exceptions import Entity_Exception
+
+if TYPE_CHECKING:
+    from .borrower import Borrower
 
 @dataclass
 class Book_Loan:
@@ -28,4 +34,6 @@ class Book_Loan:
     def should_return_at(self):
         return self.borrowed_at + timedelta(days=self.borrowed_for_n_nber_of_days)
 
-    
+@dataclass
+class Borrower_History:
+    pass

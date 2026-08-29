@@ -1,9 +1,8 @@
-from ..entities import Category, Book, Author, Book_Copy
-from ..exceptions import Builder_Exception
-
 from __future__ import annotations
-
 from typing import Optional, List, Iterable
+
+from ..entities import Book, Author, Book_Copy
+from ..exceptions import Builder_Exception
 
 class Book_Builder:
 

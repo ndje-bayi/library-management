@@ -1,0 +1,784 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- Mobile overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <span>▦</span>
+                </div>
+
+                <div class="logo-text">
+                    <strong>Libra</strong>
+                    <span>Library Manager</span>
+                </div>
+            </div>
+
+            <button
+                class="close-sidebar"
+                id="closeSidebar"
+                aria-label="Close menu"
+            >
+                ×
+            </button>
+        </div>
+
+        <nav class="navigation">
+
+            <div class="nav-section-title">
+                MAIN
+            </div>
+
+            <a href="{{ url_for('dashboard.index') }}"
+               class="nav-item active">
+
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="{{ url_for('books.list_books') }}"
+               class="nav-item">
+
+                <span class="nav-icon">▤</span>
+                <span>Books</span>
+
+            </a>
+
+            <a href="{{ url_for('categories.list_categories') }}"
+               class="nav-item">
+
+                <span class="nav-icon">◫</span>
+                <span>Categories</span>
+
+            </a>
+
+            <a href="{{ url_for('members.list_members') }}"
+               class="nav-item">
+
+                <span class="nav-icon">♙</span>
+                <span>Members</span>
+
+            </a>
+
+            <div class="nav-section-title">
+                CIRCULATION
+            </div>
+
+            <a href="{{ url_for('loans.list_loans') }}"
+               class="nav-item">
+
+                <span class="nav-icon">⇄</span>
+                <span>Loans</span>
+
+                {% if overdue_loans is defined and overdue_loans > 0 %}
+                    <span class="nav-badge">
+                        {{ overdue_loans }}
+                    </span>
+                {% endif %}
+
+            </a>
+
+            <a href="{{ url_for('loans.active_loans') }}"
+               class="nav-item">
+
+                <span class="nav-icon">◷</span>
+                <span>Active loans</span>
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="nav-item">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+            <a href="#" class="nav-item logout">
+                <span class="nav-icon">↪</span>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <button
+                class="menu-button"
+                id="openSidebar"
+                aria-label="Open menu"
+            >
+                ☰
+            </button>
+
+            <div class="page-heading">
+
+                <h1>Dashboard</h1>
+
+                <p>
+                    Welcome back. Here's what's happening
+                    in your library.
+                </p>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <button
+                    class="icon-button notification-button"
+                    aria-label="Notifications"
+                >
+                    ♢
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="admin-profile">
+
+                    <div class="avatar">
+                        A
+                    </div>
+
+                    <div class="admin-info">
+                        <strong>Administrator</strong>
+                        <span>Library Admin</span>
+                    </div>
+
+                    <span class="profile-arrow">
+                        ▾
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard body -->
+        <section class="dashboard-content">
+
+            <!-- Quick actions -->
+            <div class="section-header">
+
+                <div>
+                    <h2>Overview</h2>
+                    <p>Current state of your library.</p>
+                </div>
+
+                <div class="quick-actions">
+
+                    <a
+                        href="{{ url_for('books.create_book') }}"
+                        class="button primary"
+                    >
+                        <span>+</span>
+                        Add book
+                    </a>
+
+                    <a
+                        href="{{ url_for('loans.create_loan') }}"
+                        class="button secondary"
+                    >
+                        <span>⇄</span>
+                        Lend book
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="statistics-grid">
+
+                <!-- Total -->
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon books-icon">
+                            ▤
+                        </div>
+
+                        <span class="stat-label">
+                            Total books
+                        </span>
+
+                    </div>
+
+                    <div class="stat-value">
+                        {{ statistics.total_copies | default(0) }}
+                    </div>
+
+                    <div class="stat-footer">
+                        <span class="stat-description">
+                            Books in your library
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <!-- Available -->
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon available-icon">
+                            ✓
+                        </div>
+
+                        <span class="stat-label">
+                            Available
+                        </span>
+
+                    </div>
+
+                    <div class="stat-value">
+                        {{ statistics.available_copies | default(0) }}
+                    </div>
+
+                    <div class="stat-footer">
+
+                        <span class="status-indicator available">
+                            ●
+                        </span>
+
+                        <span class="stat-description">
+                            Currently available
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Borrowed -->
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon borrowed-icon">
+                            ⇄
+                        </div>
+
+                        <span class="stat-label">
+                            Borrowed
+                        </span>
+
+                    </div>
+
+                    <div class="stat-value">
+                        {{ statistics.borrowed_copies | default(0) }}
+                    </div>
+
+                    <div class="stat-footer">
+
+                        <span class="status-indicator borrowed">
+                            ●
+                        </span>
+
+                        <span class="stat-description">
+                            Currently borrowed
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Overdue -->
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div class="stat-icon overdue-icon">
+                            !
+                        </div>
+
+                        <span class="stat-label">
+                            Overdue
+                        </span>
+
+                    </div>
+
+                    <div class="stat-value">
+                        {{ statistics.overdue_loans | default(0) }}
+                    </div>
+
+                    <div class="stat-footer">
+
+                        <span class="status-indicator overdue">
+                            ●
+                        </span>
+
+                        <span class="stat-description">
+                            Need attention
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Main dashboard grid -->
+            <div class="dashboard-grid">
+
+                <!-- Category statistics -->
+                <section class="panel categories-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Library by category</h2>
+                            <p>
+                                Distribution of books across categories.
+                            </p>
+                        </div>
+
+                        <a
+                            href="{{ url_for('categories.list_categories') }}"
+                            class="view-link"
+                        >
+                            View all
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+
+                    <div class="category-list">
+
+                        {% if category_statistics %}
+
+                            {% for category in category_statistics %}
+
+                                <div class="category-row">
+
+                                    <div class="category-name">
+
+                                        <div class="category-symbol">
+                                            ▤
+                                        </div>
+
+                                        <div>
+                                            <strong>
+                                                {{ category.category_name }}
+                                            </strong>
+
+                                            <span>
+                                                {{ category.total_copies }}
+                                                books
+                                            </span>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="category-progress">
+
+                                        {% set percentage =
+                                            (
+                                                category.available_copies /
+                                                category.total_copies * 100
+                                            )
+                                            if category.total_copies
+                                            else 0
+                                        %}
+
+                                        <div class="progress-track">
+                                            <div
+                                                class="progress-bar"
+                                            ></div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="category-count">
+                                        {{ category.available_copies }}
+                                        <span>available</span>
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <div class="empty-state">
+                                <div class="empty-icon">▤</div>
+
+                                <h3>No categories yet</h3>
+
+                                <p>
+                                    Create your first category
+                                    to organize your books.
+                                </p>
+
+                                <a
+                                    href="{{ url_for(
+                                        'categories.create_category'
+                                    ) }}"
+                                    class="button primary"
+                                >
+                                    Add category
+                                </a>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </section>
+
+
+                <!-- Active loans -->
+                <section class="panel loans-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Recent loans</h2>
+                            <p>
+                                Latest books borrowed.
+                            </p>
+                        </div>
+
+                        <a
+                            href="{{ url_for('loans.list_loans') }}"
+                            class="view-link"
+                        >
+                            View all
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+
+                    <div class="loan-list">
+
+                        {% if recent_loans %}
+
+                            {% for loan in recent_loans %}
+
+                                <div class="loan-row">
+
+                                    <div class="book-cover">
+                                        ▤
+                                    </div>
+
+                                    <div class="loan-info">
+
+                                        <strong>
+                                            {{ loan.book_title }}
+                                        </strong>
+
+                                        <span>
+                                            {{ loan.member_name }}
+                                        </span>
+
+                                    </div>
+
+                                    <div class="loan-date">
+
+                                        <span>
+                                            {{ loan.borrowed_at
+                                                .strftime('%d %b')
+                                            }}
+                                        </span>
+
+                                        {% if loan.due_at %}
+                                            <small>
+                                                Due
+                                                {{
+                                                    loan.due_at.strftime(
+                                                        '%d %b'
+                                                    )
+                                                }}
+                                            </small>
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <div class="empty-state compact">
+
+                                <div class="empty-icon">⇄</div>
+
+                                <h3>No recent loans</h3>
+
+                                <p>
+                                    Borrowed books will appear here.
+                                </p>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- Bottom section -->
+            <div class="dashboard-grid bottom-grid">
+
+                <!-- Popular / books -->
+                <section class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Library status</h2>
+                            <p>
+                                Overall availability.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="availability">
+
+                        <div class="availability-chart">
+
+                            <div
+                                class="donut"
+                                id="availabilityDonut"
+                            >
+
+                                <div class="donut-center">
+
+                                    <strong>
+                                        {{ statistics.total_copies
+                                           | default(0) }}
+                                    </strong>
+
+                                    <span>copies</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="availability-legend">
+
+                            <div class="legend-item">
+
+                                <span
+                                    class="legend-dot available"
+                                ></span>
+
+                                <div>
+                                    <strong>
+                                        {{
+                                            statistics.available_copies
+                                            | default(0)
+                                        }}
+                                    </strong>
+
+                                    <span>Available</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="legend-item">
+
+                                <span
+                                    class="legend-dot borrowed"
+                                ></span>
+
+                                <div>
+                                    <strong>
+                                        {{
+                                            statistics.borrowed_copies
+                                            | default(0)
+                                        }}
+                                    </strong>
+
+                                    <span>Borrowed</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="legend-item">
+
+                                <span
+                                    class="legend-dot overdue"
+                                ></span>
+
+                                <div>
+                                    <strong>
+                                        {{
+                                            statistics.overdue_loans
+                                            | default(0)
+                                        }}
+                                    </strong>
+
+                                    <span>Overdue</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Quick navigation -->
+                <section class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h2>Quick access</h2>
+                            <p>
+                                Frequently used actions.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="quick-grid">
+
+                        <a
+                            href="{{ url_for('books.list_books') }}"
+                            class="quick-card"
+                        >
+                            <span class="quick-card-icon">
+                                ▤
+                            </span>
+
+                            <span>
+                                <strong>Browse books</strong>
+                                <small>
+                                    Find a book
+                                </small>
+                            </span>
+
+                            <span class="quick-arrow">→</span>
+                        </a>
+
+
+                        <a
+                            href="{{ url_for('categories.list_categories') }}"
+                            class="quick-card"
+                        >
+                            <span class="quick-card-icon">
+                                ◫
+                            </span>
+
+                            <span>
+                                <strong>Categories</strong>
+                                <small>
+                                    Manage categories
+                                </small>
+                            </span>
+
+                            <span class="quick-arrow">→</span>
+                        </a>
+
+
+                        <a
+                            href="{{ url_for('members.list_members') }}"
+                            class="quick-card"
+                        >
+                            <span class="quick-card-icon">
+                                ♙
+                            </span>
+
+                            <span>
+                                <strong>Members</strong>
+                                <small>
+                                    Manage members
+                                </small>
+                            </span>
+
+                            <span class="quick-arrow">→</span>
+                        </a>
+
+
+                        <a
+                            href="{{ url_for('loans.list_loans') }}"
+                            class="quick-card"
+                        >
+                            <span class="quick-card-icon">
+                                ⇄
+                            </span>
+
+                            <span>
+                                <strong>Loans</strong>
+                                <small>
+                                    Manage borrowing
+                                </small>
+                            </span>
+
+                            <span class="quick-arrow">→</span>
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+
+{% block styles %}
+<link
+    rel="stylesheet"
+    href="{{ url_for(
+        'static',
+        filename='css/dashboard.css'
+    ) }}"
+>
+{% endblock %}
+
+
+{% block scripts %}
+<script
+    src="{{ url_for(
+        'static',
+        filename='js/dashboard.js'
+    ) }}"
+></script>
+{% endblock %}

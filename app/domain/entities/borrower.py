@@ -6,7 +6,8 @@ from enum import Enum
 
 from typing import Iterable, Optional
 
-from . import Book_Loan, Book
+from .loan_history import Book_Loan
+from .book import Book
 
 class Membership(str, Enum):
     student = 'student'
@@ -15,10 +16,10 @@ class Membership(str, Enum):
 
 @dataclass
 class Borrower:
-    id : Optional[str]
     full_name : str
     birth_day : date
     profession : Membership
+    id : Optional[str]
     loan_history : Optional[Iterable[Book_Loan]] = field(default=None, repr=False, compare=False)
 
     @property

@@ -1,14 +1,14 @@
 from dataclasses import dataclass, field
 from typing import Iterable, Optional
-from . import Book
+from .book import Book
 
 @dataclass
 class Category:
-    id: Optional[str] = None
     name: str
     parent_id: str
-    children: Optional[Iterable['Category']] = field(default=None, repr=False, compare=False)
+    id: Optional[str] = None
     books: Optional[Iterable[Book]] = None
+    children: Optional[Iterable['Category']] = field(default=None, repr=False, compare=False)
 
     @property
     def number_of_books(self)->int:

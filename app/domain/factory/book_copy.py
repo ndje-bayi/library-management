@@ -1,8 +1,7 @@
+from typing import List, Iterable
 from datetime import datetime
 
 from ..entities import Book, Book_Loan, Book_Copy
-
-from typing import List, Iterable
 
 class Book_Copy_Builder:
 

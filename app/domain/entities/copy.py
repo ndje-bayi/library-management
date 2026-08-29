@@ -1,8 +1,12 @@
+from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Iterable
+from typing import Iterable, TYPE_CHECKING
 
-from . import Borrower, Book_Loan
+from .loan_history import Book_Loan
+
+if TYPE_CHECKING:
+    from .borrower import Borrower
 
 @dataclass
 class Book_Copy:

@@ -1,10 +1,7 @@
-from app.domain.dto import borrower
+from typing import List, Iterable
+from datetime import date
 
 from ..entities import Borrower, Membership, Book_Loan
-
-from typing import List, Iterable
-
-from datetime import date
 
 class Borrower_Builder:
 

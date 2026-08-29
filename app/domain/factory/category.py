@@ -1,9 +1,8 @@
+from __future__ import annotations
+from typing import Optional, List, Iterable
+
 from ..entities import Category, Book
 from ..exceptions import Builder_Exception
-
-from __future__ import annotations
-
-from typing import Optional, List, Iterable
 
 class Category_Builder:
 
