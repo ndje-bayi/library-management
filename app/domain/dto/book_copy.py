@@ -2,12 +2,12 @@ from dataclasses import dataclass
 from typing import Optional, Iterable
 from datetime import datetime
 
-from . import Book_DTO, Book_Loan_DTO
+from . import Book_Loan_DTO
 
 @dataclass
 class Book_Copy_DTO:
-    id : Optional[str] = None
+    id : Optional[str]
     qr_code : str
-    book : Book_DTO
+    book_id : str
     created_at : datetime
-    borrow_history : Iterable[Book_Loan_DTO]
+    loan_ids : Optional[Iterable[str,]]
