@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,7 +9,9 @@
 
     <meta name="description" content="Library Management System">
 
-    <title>{% block title %}{% endblock %}| Library Management System By NBH-L</title>
+    <link rel="shortcut icon" href="{{url_for('resources.get_image_file', file_name='ifa-logo.png')}}" type="image/png">
+
+    <title>{% block title %}Home{% endblock %}| Library Management System By NBH-L</title>
     <link rel="stylesheet" href="{{ url_for( 'static', filename='css/static.css') }}">
 
     {% block styles %}{% endblock %}
@@ -19,14 +20,15 @@
 
 <body>
 
-    <nav class="navbar">
-        <div class="navbar-container">
-            <div class="navbar-logo">
-                <a href="#"> 
-                    <img src="#" alt="Institution Logo">
-                    Library Management assistant
-                </a>
-            </div>
+    <header>
+        <h1>
+            <a href="#"> 
+                <img src="{{url_for('resources.get_image_file', file_name='ifa-logo.png')}}" alt="Institution Logo">
+                <span>Assistant Library Manager</span>
+            </a>
+        </h1>
+
+        <nav>
             <ul class="navbar-menu">
                 <li><a href="#">Home</a></li>
                 <li><a href="#">Books</a></li>
@@ -35,15 +37,16 @@
                 <li><a href="#">Returns</a></li>
                 <li><a href="#">Dashboard</a></li>
             </ul>
-        </div>
-    </nav>
+        </nav>
+    </header>
+
 
     {% block content %}
         <main class="home-page">
             <section class="hero-section">
                 <div class="hero-content">
-                    <p class="eyebrow">Library Management Assistant</p>
-                    <h1>Keep your library organized, efficient, and easy to manage.</h1>
+                    <h2>The Assistant Library Manager</h2>
+                    <p>Keep your library organized, efficient, and easy to manage.</p>
                     <p>
                         Track books, manage members, monitor borrowing activity, and oversee
                         returns from a single, central dashboard built for modern library operations.
@@ -56,42 +59,49 @@
 
                 <div class="hero-panel">
                     <div class="stat-card">
+                        <span class="stat-label">Categories</span>
+                        <strong class="figure">0</strong>
+                    </div>
+                    <div class="stat-card">
                         <span class="stat-label">Books</span>
-                        <strong>2,450</strong>
+                        <strong class="figure">0</strong>
                     </div>
                     <div class="stat-card">
                         <span class="stat-label">Active Members</span>
-                        <strong>860</strong>
+                        <strong class="figure">0</strong>
                     </div>
                     <div class="stat-card">
                         <span class="stat-label">Borrowed Today</span>
-                        <strong>124</strong>
+                        <strong class="figure">0</strong>
                     </div>
                 </div>
             </section>
 
-            <section class="feature-grid">
+            <section class="features-grid">
                 <article class="feature-card">
-                    <h2>Books</h2>
+                    <h3>Books</h3>
                     <p>Catalog your collection, update details, and keep reading resources accessible.</p>
-                    <a href="#">Open catalog</a>
+                    <a href="#" class="btn">Open catalog</a>
                 </article>
 
                 <article class="feature-card">
-                    <h2>Members</h2>
+                    <h3>Members</h3>
                     <p>Register users, manage access, and maintain a complete view of member activity.</p>
-                    <a href="#">View members</a>
+                    <a href="#" class="btn">View members</a>
                 </article>
 
                 <article class="feature-card">
-                    <h2>Borrowing &amp; Returns</h2>
+                    <h3>Borrowing &amp; Returns</h3>
                     <p>Monitor loan records, due dates, and return status to streamline daily operations.</p>
-                    <a href="#">Manage loans</a>
+                    <a href="#" class="btn">Manage loans</a>
                 </article>
             </section>
         </main>
     {% endblock %}
-     
+    
+    <footer>
+        <a href="#">&copy; NBH-L {{current_year}} All rights reserved.</a>
+    </footer>
 
 
     <script
@@ -106,4 +116,3 @@
 </body>
 
 </html>
-```
